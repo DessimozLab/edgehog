@@ -539,7 +539,8 @@ dependencies = [
     { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
     { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
     { name = "pandas" },
-    { name = "pyham" },
+    { name = "pyham", version = "2.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
+    { name = "pyham", version = "2.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
 ]
 
 [package.optional-dependencies]
@@ -1833,19 +1834,42 @@ wheels = [
 name = "pyham"
 version = "2.0.0"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version < '3.10'",
+]
 dependencies = [
     { name = "ete4" },
     { name = "lxml" },
-    { name = "requests", version = "2.32.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
-    { name = "requests", version = "2.34.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
-    { name = "scipy", version = "1.13.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
-    { name = "scipy", version = "1.15.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.10.*'" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "requests", version = "2.32.5", source = { registry = "https://pypi.org/simple" } },
+    { name = "scipy", version = "1.13.1", source = { registry = "https://pypi.org/simple" } },
     { name = "tqdm" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/a0/13/1aae8340025f69b4041fdc8f4d014a6385be910e354e6e7704e533c17b90/pyham-2.0.0.tar.gz", hash = "sha256:cc18dace89320ca0dd326ba1a4493b20f9fda6cbdc994831056ed629c1dd2968", size = 1416151, upload-time = "2026-10-20T11:45:22.927Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/2c/7c/96a7e41799153d2b782a1af27a12c68160cd9ccd5438fcecfa8346ca75b6/pyham-2.0.0-py3-none-any.whl", hash = "sha256:5c5ce90ebe35fcbf3a32f8c48a2aa8ee2dda9c6f6904a8afb0b53a741f7b8092", size = 65085, upload-time = "2026-10-20T11:45:21.594Z" },
+]
+
+[[package]]
+name = "pyham"
+version = "2.1.0"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.13'",
+    "python_full_version == '3.12.*'",
+    "python_full_version == '3.11.*'",
+    "python_full_version == '3.10.*'",
+]
+dependencies = [
+    { name = "ete4" },
+    { name = "lxml" },
+    { name = "requests", version = "2.34.2", source = { registry = "https://pypi.org/simple" } },
+    { name = "scipy", version = "1.15.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "tqdm" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/de/96/8145625d6f4d2e0ae08643d32582c001422f47f3d4ea27110edca530c11c/pyham-2.1.0.tar.gz", hash = "sha256:f12ae50a85bd626cf686b9317127e6fc71a55ef491199825777197f5db64a640", size = 1286227, upload-time = "2026-12-10T08:01:22.659Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c4/e4/a29e317f6bcea598b6f836ebd493e4bf688762117d96780e2c7000c6b38b/pyham-2.1.0-py3-none-any.whl", hash = "sha256:70ed935109be1f618582fda5b13a0771575dbcb2c9ac341febc84cd6f15500f7", size = 67409, upload-time = "2026-12-10T08:01:21.131Z" },
 ]
 
 [[package]]
