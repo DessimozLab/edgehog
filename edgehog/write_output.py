@@ -5,9 +5,18 @@ import pandas as pd
 import os
 import networkx as nx
 import pyham
+import warnings
 
 
 def label_nodes(graph):
+    """Label the HOGs of an ancestral graph by their HOG id.
+
+    HOGs without an id get the id of their top-level HOG. Labels must be unique
+    within a graph, so further HOGs with the same label get a ``_c<n>`` suffix. A
+    warning is issued when this happens: such labels cannot be mapped back to the
+    orthoXML, and two HOGs with the same id at one level usually mean pyham created
+    several HOGs for what should be a single one.
+    """
     label_dict = dict()
     annotation_dict = dict()
     visited_node = dict()
@@ -31,6 +40,15 @@ def label_nodes(graph):
             label_dict[node] = label
             #annotation_dict[node] = ";".join([gene.genome.name + ":" + gene.prot_id for gene in node.get_all_descendant_genes()])
             annotation_dict[node] = ";".join([gene.genome.name + ":" + gene.prot_id.split(' ')[0] for gene in node.get_all_descendant_genes()])
+    repeated = {label: n for label, n in subhogs.items() if n > 0}
+    if repeated:
+        level = next(iter(graph.nodes)).genome.name
+        examples = ", ".join(f"{label} (x{n + 1})" for label, n in sorted(repeated.items())[:5])
+        warnings.warn(
+            f"{len(repeated)} HOG label(s) are shared by several HOGs at level {level}, "
+            f"so '_c<n>' suffixes were added: {examples}"
+            + (", ..." if len(repeated) > 5 else ""),
+            stacklevel=2)
     return label_dict, annotation_dict
 
 
