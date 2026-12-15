@@ -4,6 +4,24 @@ import pyham
 
 
 def date_edges(ham):
+    """Predict the age of each edge, i.e. the ancestor in which it emerged.
+
+    An edge is traced towards the root as long as the edge between the parent
+    HOGs of its genes is in the top-down graph of the parent. Its LCA is the
+    oldest ancestor on this path whose linearized graph contains the edge, or
+    the node of the edge itself if there is none (extant adjacencies always
+    count as linear). The top-down graphs keep the trace going where
+    linearization had to choose between almost equally good orders at an
+    intermediate ancestor; requiring the LCA to be in a linearized graph avoids
+    dating an edge to an ancestor whose inferred gene order does not contain
+    it, e.g. when the gene between its two genes was lost independently in
+    several lineages.
+
+    Must run after linearize_graphs. The results are stored as edge
+    attributes "lca_node", "lca" and "age" in the top-down graphs of the
+    ancestors (and copied to their linearized graphs) and in the graphs of the
+    extant genomes.
+    """
     print('###################################')
     print('Predicting age of extant edges ...')
     for tree_node in ham.taxonomy.tree.traverse('preorder'):
@@ -13,24 +31,28 @@ def date_edges(ham):
             continue
         if isinstance(genome, pyham.AncestralGenome):
             graph = tree_node.props['top_down_synteny']
+            linear_graph = tree_node.props['linear_synteny']
         elif isinstance(genome, pyham.ExtantGenome):
             graph = tree_node.props['bottom_up_synteny']
-        if tree_node.up:
-            parent_graph = tree_node.up.props['top_down_synteny']
+            linear_graph = None
+        parent_graph = tree_node.up.props['top_down_synteny'] if tree_node.up else None
         for gene, adjacent_gene, edge_attributes in graph.edges.data():
-            if not tree_node.up:
-                graph[gene][adjacent_gene]["lca_node"] = tree_node
-            else:
-                if gene.parent is None or adjacent_gene.parent is None:
-                    graph[gene][adjacent_gene]["lca_node"] = tree_node
-                else:
-                    parent_edge = (gene.parent, adjacent_gene.parent)
-                    if parent_graph.has_edge(*parent_edge):
-                        graph[gene][adjacent_gene]["lca_node"] = parent_graph[gene.parent][adjacent_gene.parent]["lca_node"]
-                    else:
-                        graph[gene][adjacent_gene]["lca_node"] = tree_node
-            graph[gene][adjacent_gene]["lca"] = graph[gene][adjacent_gene]["lca_node"].props['genome'].name
-            graph[gene][adjacent_gene]["age"] = 1 - graph[gene][adjacent_gene]["lca_node"].props['red']
+            # oldest node with the edge in its linearized graph, on the path of
+            # top-down edges from the root to this edge; None if there is none
+            linear_lca_node = None
+            if (parent_graph is not None and gene.parent is not None and adjacent_gene.parent is not None
+                    and parent_graph.has_edge(gene.parent, adjacent_gene.parent)):
+                linear_lca_node = parent_graph[gene.parent][adjacent_gene.parent]["linear_lca_node"]
+            if linear_lca_node is None and (linear_graph is None or linear_graph.has_edge(gene, adjacent_gene)):
+                linear_lca_node = tree_node
+            edge_attributes["linear_lca_node"] = linear_lca_node
+            lca_node = linear_lca_node if linear_lca_node is not None else tree_node
+            edge_attributes["lca_node"] = lca_node
+            edge_attributes["lca"] = lca_node.props['genome'].name
+            edge_attributes["age"] = 1 - lca_node.props['red']
+            if linear_graph is not None and linear_graph.has_edge(gene, adjacent_gene):
+                for key in ("linear_lca_node", "lca_node", "lca", "age"):
+                    linear_graph[gene][adjacent_gene][key] = edge_attributes[key]
 
 
 def phylostratify(ham):

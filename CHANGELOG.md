@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### Changes in results
+- `--date_edges`: an edge is still traced towards the root through the
+  top-down graphs, but its predicted LCA is now the oldest ancestor on this
+  path whose linearized graph contains the edge. Before, edges that are in
+  the top-down graphs but in none of the linearized ancestral gene orders
+  (e.g. A-C after the gene B between them was lost independently in several
+  lineages) were dated too old. Dates can only become younger. On
+  `test_data`, 26 of 11132 extant edges, 14 of 3863 top-down edges and 1 of
+  3712 linearized edges get a younger LCA.
+  ([#65](https://github.com/DessimozLab/edgehog/issues/65))
+
 ## 0.2.1 (2026-11-13)
 
 ### Changes in results
