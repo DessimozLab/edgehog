@@ -267,7 +267,7 @@ rootHOG_7087    HOG_172341      2.0     3.0     0.0     Micromonas;Ostreococcus 
 
 ## Dating extant adjacencies with TimeTree data
 
-The ```--date_edges``` option in EdgeHOG predicts the most ancient clade for which the adjacency already existed in the Last Common Ancestor. For some analyses (including one described in our original manuscript), it may be beneficial instead to date adjacencies in term of years.
+The ```--date_edges``` option in EdgeHOG predicts the most ancient clade for which the adjacency already existed in the Last Common Ancestor. An adjacency is traced back through the parsimonious (top-down) ancestral synteny graphs, and its predicted LCA is the most ancient ancestor on this path whose linearized gene order contains the adjacency. For some analyses (including one described in our original manuscript), it may be beneficial instead to date adjacencies in term of years.
 This is not trivial and necessarily not precise, since it implies attributing an age to the LCA of a clade in question. Nevertheless, we offer users the opportunity to do this, using ages inferred from the TimeTree website (http://www.timetree.org/).
 
 To do this, you would first need to input your list of species to the TimeTree website, and obtain a species tree where the branch length corresponds to an inferred time of evolution (using molecular and fossil data).
