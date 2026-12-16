@@ -17,6 +17,15 @@ def date_edges(ham):
     it, e.g. when the gene between its two genes was lost independently in
     several lineages.
 
+    The fallback to the node of the edge itself also applies when
+    linearization drops the edge at the oldest node of the path only because
+    it had to choose between equally good neighbours. Such an edge is then
+    dated to each extant genome separately, as if it emerged several times,
+    whereas the top-down trace alone would date it to that oldest node. From
+    the graphs, this case cannot be told apart from the independent losses
+    above, which are much more frequent: on simulated data (issue #65), dating
+    these edges to the extant genome was correct for more than 94% of them.
+
     Must run after linearize_graphs. The results are stored as edge
     attributes "lca_node", "lca" and "age" in the top-down graphs of the
     ancestors (and copied to their linearized graphs) and in the graphs of the
