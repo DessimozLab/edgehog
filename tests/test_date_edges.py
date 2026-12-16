@@ -88,6 +88,15 @@ def test_edge_only_in_younger_linearized_graph(tree):
     assert dated["L1"]["age"] == 0.5
 
 
+def test_edge_dropped_only_at_oldest_node_of_the_path(tree):
+    # the trace stops at X (R's top-down graph lacks the edge) and linearization
+    # at X dropped it, e.g. in a tie with another neighbour: the edge is dated
+    # to the extant genome, not to X (see the docstring of date_edges)
+    dated = tree(top_down="X", linear="")
+    assert dated["L1"]["lca"] == "L1"
+    assert dated["X"]["lca"] == "X"
+
+
 def test_trace_stops_where_top_down_graph_lacks_the_edge(tree):
     # R has the edge in its linearized graph, but the trace already stops at X
     dated = tree(top_down="R", linear="R")
