@@ -32,6 +32,8 @@ around duplications.
   requires pyoma >= 0.15, which supports numpy 2.
 - Allows pandas 3.
   ([#67](https://github.com/DessimozLab/edgehog/pull/67))
+- The Docker image uses Python 3.14 (was 3.11) and includes the `oma` extra,
+  so `--hdf5` and `--out-format HDF5` work in it.
 
 ### Development
 - Tests for the `--hdf5` input and `--out-format HDF5` on a small OMA
