@@ -26,11 +26,14 @@ jobs:
       uses: astral-sh/setup-uv@v10.4.2
       with:
         python-version: ${{ matrix.python-version }}
+    # the oma extra (pyoma, pytables) enables --hdf5 and its tests in tests/test_hdf5_pipeline.py
     - name: Install dependencies and package
       if: ${{ !matrix.experimental }}
-      run: uv sync --locked
+      run: uv sync --locked --extra oma
     # Python versions not yet allowed by requires-python: widen the bound in
-    # this checkout only and resolve dependencies afresh instead of using uv.lock
+    # this checkout only and resolve dependencies afresh instead of using uv.lock.
+    # Without the oma extra, whose compiled dependencies lag behind new Python
+    # versions; its tests are skipped.
     - name: Install dependencies and package (unreleased Python version)
       if: ${{ matrix.experimental }}
       env:

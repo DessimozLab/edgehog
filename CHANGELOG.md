@@ -27,6 +27,8 @@
 
 ### Development
 - Allows pytest 9.
+- Tests for the `--hdf5` input and `--out-format HDF5` on a small OMA
+  database in `test_data/oma-hdf5-input/`, run in CI with the `oma` extra.
 
 ## 0.2.1 (2026-11-13)
 
