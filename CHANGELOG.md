@@ -3,6 +3,12 @@
 ## Unreleased
 
 ### Changes in results
+- Requires pyham >= 2.1.0, which fixes how levels that the orthoXML skips
+  around duplications are filled in: pyham 2.0 could add duplications that
+  are not in the file, or hide real ones. Ancestral HOGs, and thus the
+  ancestral synteny graphs, can change for such orthoXML files (not for
+  `test_data`). pyham 2.1 also rejects orthoXML files with a missing
+  duplication (`TaxonomicConflictError`) that 2.0 loaded silently.
 - `--date_edges`: an edge is still traced towards the root through the
   top-down graphs, but its predicted LCA is now the oldest ancestor on this
   path whose linearized graph contains the edge. Before, edges that are in
@@ -12,6 +18,15 @@
   `test_data`, 26 of 11132 extant edges, 14 of 3863 top-down edges and 1 of
   3712 linearized edges get a younger LCA.
   ([#65](https://github.com/DessimozLab/edgehog/issues/65))
+
+### Changed
+- Requires Python >= 3.10, as pyham 2.1 does.
+- The `oma` extra (`--hdf5`) now also installs on Python 3.13 and 3.14: it
+  requires pyoma >= 0.15, which supports numpy 2.
+- Allows pandas 3.
+
+### Development
+- Allows pytest 9.
 
 ## 0.2.1 (2026-11-13)
 

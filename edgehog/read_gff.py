@@ -150,7 +150,7 @@ def gff_to_dict(gff):
     #     lambda attributes: (attributes + ";protein_id=").strip(';').split(sep = "protein_id=", maxsplit=1)[1].split(";")[0])
     df = gff_attributes_to_columns(df)
     
-    df.reset_index(inplace=True)
+    df = df.reset_index()
     df, only_cds = get_gene_position_and_cds_children(df)
     is_cds = df['type'].isin(['CDS', 'Cds', 'cds'])
     if not 'protein_id' in df:

@@ -114,7 +114,7 @@ def graph_to_df(graph, genome, edge_datation, orient_edges, label_dict=None, ann
 
     for c in column_names:
         edge_dict[c] += singleton_dict[c]
-    df = pd.DataFrame.from_records(edge_dict)
+    df = pd.DataFrame(edge_dict)
     return df[column_names]
 
 
@@ -206,7 +206,7 @@ def write_output(args, ham, out_dir):
 
         g += 1
 
-    genome_df = pd.DataFrame.from_records(genome_dict)
+    genome_df = pd.DataFrame(genome_dict)
     genome_df[['genome_id', 'nb_descendant_leaves', 'level_from_root', 'RED_score', 'name']].to_csv(os.path.join(out_dir, 'genome_dict.tsv'), index = False, header = True, sep = '\t')
 
     if args.phylostratify:
