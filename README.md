@@ -32,7 +32,7 @@ The package development version is tested on *Linux* operating systems. The deve
 
 The package itself should be compatible with Windows, Mac and Linux operating systems.
 
-Edgehog is written in Python, so a working python installation is needed before installing edgehog. The version of python must be >=3.9 and <3.15 (<3.13 for the `oma` extra, see below).
+Edgehog is written in Python, so a working python installation is needed before installing edgehog. The version of python must be >=3.10 and <3.16.
 
 Installing edgehog also needs a C compiler (e.g. `gcc`), because its dependency `ete4` is only distributed as source code.
 
@@ -50,7 +50,7 @@ pip install edgehog
 ```
 
 To enable hdf5 support and direct reading of genome data from OMA's HDF5 database, you need to enable 
-the `oma` extra during installation (only available for python <3.13, because `pyoma` requires numpy<2):
+the `oma` extra during installation:
 
 ```bash
 pip install edgehog[oma]
@@ -59,7 +59,7 @@ pip install edgehog[oma]
 The dependencies are version pinned and will automatically be installed as well. 
 
 ### From sources
-```edgeHOG``` was built and tested with python 3.9 and higher. To set up ```edgeHOG``` on your local machine, please follow the instructions below. 
+```edgeHOG``` was built and tested with python 3.10 and higher. To set up ```edgeHOG``` on your local machine, please follow the instructions below. 
 
 ```bash
 # uv is used as build and dependency management tool, see https://docs.astral.sh/uv/ for installation options
