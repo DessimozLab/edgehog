@@ -30,6 +30,11 @@ jobs:
     - name: Install dependencies and package
       if: ${{ !matrix.experimental }}
       run: uv sync --locked --extra oma
+    # Unreleased Python versions lack wheels for compiled dependencies, e.g.
+    # lxml (needed by pyham), which then builds from source against these
+    - name: Install build dependencies (unreleased Python version)
+      if: ${{ matrix.experimental }}
+      run: sudo apt-get update && sudo apt-get install -y libxml2-dev libxslt1-dev
     # Python versions not yet allowed by requires-python: widen the bound in
     # this checkout only and resolve dependencies afresh instead of using uv.lock.
     # Without the oma extra, whose compiled dependencies lag behind new Python
