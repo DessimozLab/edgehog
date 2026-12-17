@@ -1,34 +1,43 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (2026-12-17)
+
+This release requires Python >= 3.10 and pyham >= 2.1. pyham 2.1 is
+stricter: **orthoXML files with a missing duplication, which 0.2 loaded
+silently, now fail with a `TaxonomicConflictError`**, listing the HOGs and
+levels concerned. The predicted edge ages of `--date_edges` can become
+younger, and ancestral HOGs can change for orthoXML files that skip levels
+around duplications.
 
 ### Changes in results
-- Requires pyham >= 2.1.0, which fixes how levels that the orthoXML skips
-  around duplications are filled in: pyham 2.0 could add duplications that
-  are not in the file, or hide real ones. Ancestral HOGs, and thus the
-  ancestral synteny graphs, can change for such orthoXML files (not for
-  `test_data`). pyham 2.1 also rejects orthoXML files with a missing
-  duplication (`TaxonomicConflictError`) that 2.0 loaded silently.
 - `--date_edges`: an edge is still traced towards the root through the
   top-down graphs, but its predicted LCA is now the oldest ancestor on this
   path whose linearized graph contains the edge. Before, edges that are in
   the top-down graphs but in none of the linearized ancestral gene orders
   (e.g. A-C after the gene B between them was lost independently in several
-  lineages) were dated too old. Dates can only become younger. On
-  `test_data`, 26 of 11132 extant edges, 14 of 3863 top-down edges and 1 of
-  3712 linearized edges get a younger LCA.
-  ([#65](https://github.com/DessimozLab/edgehog/issues/65))
+  lineages) were dated too old. 
+  ([#65](https://github.com/DessimozLab/edgehog/issues/65),
+  [#66](https://github.com/DessimozLab/edgehog/pull/66))
+- pyham 2.1 fixes how the levels that an orthoXML file skips around
+  duplications are filled in: pyham 2.0 could add duplications that are not
+  in the file, or hide real ones. Ancestral HOGs, and thus the ancestral
+  synteny graphs, can change for such files (not for `test_data`).
+  ([#67](https://github.com/DessimozLab/edgehog/pull/67))
 
 ### Changed
 - Requires Python >= 3.10, as pyham 2.1 does, and supports Python 3.15.
+- Requires pyham >= 2.1.0, which rejects orthoXML files with a missing
+  duplication (see above).
 - The `oma` extra (`--hdf5`) now also installs on Python 3.13 to 3.15: it
   requires pyoma >= 0.15, which supports numpy 2.
 - Allows pandas 3.
+  ([#67](https://github.com/DessimozLab/edgehog/pull/67))
 
 ### Development
-- Allows pytest 9.
 - Tests for the `--hdf5` input and `--out-format HDF5` on a small OMA
   database in `test_data/oma-hdf5-input/`, run in CI with the `oma` extra.
+- Allows pytest 9.
+  ([#67](https://github.com/DessimozLab/edgehog/pull/67))
 
 ## 0.2.1 (2026-11-13)
 
