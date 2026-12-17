@@ -32,7 +32,7 @@ The package development version is tested on *Linux* operating systems. The deve
 
 The package itself should be compatible with Windows, Mac and Linux operating systems.
 
-Edgehog is written in Python, so a working python installation is needed before installing edgehog. The version of python must be >=3.10 and <3.15.
+Edgehog is written in Python, so a working python installation is needed before installing edgehog. The version of python must be >=3.10 and <3.16.
 
 Installing edgehog also needs a C compiler (e.g. `gcc`), because its dependency `ete4` is only distributed as source code.
 

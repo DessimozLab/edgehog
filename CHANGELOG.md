@@ -20,8 +20,8 @@
   ([#65](https://github.com/DessimozLab/edgehog/issues/65))
 
 ### Changed
-- Requires Python >= 3.10, as pyham 2.1 does.
-- The `oma` extra (`--hdf5`) now also installs on Python 3.13 and 3.14: it
+- Requires Python >= 3.10, as pyham 2.1 does, and supports Python 3.15.
+- The `oma` extra (`--hdf5`) now also installs on Python 3.13 to 3.15: it
   requires pyoma >= 0.15, which supports numpy 2.
 - Allows pandas 3.
 
